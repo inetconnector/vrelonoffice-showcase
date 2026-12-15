@@ -1,19 +1,28 @@
 using System;
-using System.IO;
 using System.Runtime.InteropServices;
 
-// CleanOffice v1.0.0 — .NET 8 P/Invoke Integration Example
-// Download native library from: https://renderlabels.com/cleanoffice/cleanoffice-sdk-1.0.0.zip
-class Program
+namespace RenderLabels.Examples.CleanOffice
 {
-    [DllImport("cleanoffice_ffi", CallingConvention = CallingConvention.Cdecl)]
-    private static extern IntPtr cleanoffice_render_pdf([MarshalAs(UnmanagedType.LPUTF8Str)] string input);
+    [StructLayout(LayoutKind.Sequential)]
+    public struct CoBytes { public IntPtr Ptr; public UIntPtr Len; public UIntPtr Cap; public int Status; }
 
-    static void Main()
+    public static class CleanOfficeNative
     {
-        string samplePath = Path.Combine("samples", "inputs", "contract_template.json");
-        Console.WriteLine("CleanOffice v1.0.0 (.NET 8 Demo)");
-        Console.WriteLine($"Synthetic fixture: {samplePath} (exists={File.Exists(samplePath)})");
-        Console.WriteLine("Docs: https://renderlabels.com/cleanoffice/manual.html");
+        private const string Lib = "cleanoffice_ffi";
+        [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern CoBytes cleanoffice_create_demo_docx();
+        [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern CoBytes cleanoffice_render_pdf(IntPtr data, UIntPtr len, int profileCode);
+        [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern void cleanoffice_free_bytes(CoBytes buf);
+    }
+
+    public class Program
+    {
+        public static void Main()
+        {
+            var docx = CleanOfficeNative.cleanoffice_create_demo_docx();
+            var pdfua = CleanOfficeNative.cleanoffice_render_pdf(docx.Ptr, docx.Len, 2); // PDF/UA-1
+            Console.WriteLine($"CleanOffice .NET Tagged PDF/UA-1: {pdfua.Len} bytes");
+            CleanOfficeNative.cleanoffice_free_bytes(pdfua);
+            CleanOfficeNative.cleanoffice_free_bytes(docx);
+        }
     }
 }
