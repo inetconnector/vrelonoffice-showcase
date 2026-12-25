@@ -1,4 +1,4 @@
-"""CleanOffice Python OO SDK (Properties, Native Events, Builders, MailMerge, PDF/UA-1)."""
+"""VrelonOffice Python OO SDK (Properties, Native Events, Builders, MailMerge, PDF/UA-1)."""
 
 from __future__ import annotations
 
@@ -31,48 +31,48 @@ _EVENTS = {
 def load_lib(lib_path: str | None = None):
     if lib_path is None:
         root = Path(__file__).resolve().parents[2]
-        cand = "cleanoffice_ffi.dll" if os.name == "nt" else "libcleanoffice_ffi.so"
+        cand = "vrelonoffice_ffi.dll" if os.name == "nt" else "libvrelonoffice_ffi.so"
         lib_path = str(root / "target" / "release" / cand)
     lib = ctypes.CDLL(lib_path)
     vp, cs, u64, u32, u8, i32 = ctypes.c_void_p, ctypes.c_char_p, ctypes.c_uint64, ctypes.c_uint32, ctypes.c_uint8, ctypes.c_int
-    lib.cleanoffice_version.restype = vp
-    lib.cleanoffice_free_string.argtypes = [vp]
-    lib.cleanoffice_free_bytes.argtypes = [CoBytes]
-    lib.cleanoffice_doc_new.restype = u64
-    lib.cleanoffice_doc_close.argtypes = [u64]; lib.cleanoffice_doc_close.restype = i32
-    lib.cleanoffice_doc_set_event_callback.argtypes = [u64, CO_EVENT_CALLBACK, vp]; lib.cleanoffice_doc_set_event_callback.restype = i32
-    lib.cleanoffice_doc_clear_event_callback.argtypes = [u64]; lib.cleanoffice_doc_clear_event_callback.restype = i32
-    lib.cleanoffice_doc_get_property.argtypes = [u64, cs]; lib.cleanoffice_doc_get_property.restype = vp
-    lib.cleanoffice_doc_set_property.argtypes = [u64, cs, cs]; lib.cleanoffice_doc_set_property.restype = i32
-    lib.cleanoffice_doc_block_count.argtypes = [u64]; lib.cleanoffice_doc_block_count.restype = i32
-    lib.cleanoffice_doc_add_heading.argtypes = [u64, u8, cs]; lib.cleanoffice_doc_add_heading.restype = i32
-    lib.cleanoffice_doc_add_paragraph.argtypes = [u64, cs]; lib.cleanoffice_doc_add_paragraph.restype = i32
-    lib.cleanoffice_doc_mail_merge.argtypes = [u64, cs]; lib.cleanoffice_doc_mail_merge.restype = i32
-    lib.cleanoffice_doc_plain_text.argtypes = [u64]; lib.cleanoffice_doc_plain_text.restype = vp
-    lib.cleanoffice_doc_save.argtypes = [u64, cs]; lib.cleanoffice_doc_save.restype = CoBytes
-    lib.cleanoffice_doc_render_pdf.argtypes = [u64, i32]; lib.cleanoffice_doc_render_pdf.restype = CoBytes
+    lib.vrelonoffice_version.restype = vp
+    lib.vrelonoffice_free_string.argtypes = [vp]
+    lib.vrelonoffice_free_bytes.argtypes = [CoBytes]
+    lib.vrelonoffice_doc_new.restype = u64
+    lib.vrelonoffice_doc_close.argtypes = [u64]; lib.vrelonoffice_doc_close.restype = i32
+    lib.vrelonoffice_doc_set_event_callback.argtypes = [u64, CO_EVENT_CALLBACK, vp]; lib.vrelonoffice_doc_set_event_callback.restype = i32
+    lib.vrelonoffice_doc_clear_event_callback.argtypes = [u64]; lib.vrelonoffice_doc_clear_event_callback.restype = i32
+    lib.vrelonoffice_doc_get_property.argtypes = [u64, cs]; lib.vrelonoffice_doc_get_property.restype = vp
+    lib.vrelonoffice_doc_set_property.argtypes = [u64, cs, cs]; lib.vrelonoffice_doc_set_property.restype = i32
+    lib.vrelonoffice_doc_block_count.argtypes = [u64]; lib.vrelonoffice_doc_block_count.restype = i32
+    lib.vrelonoffice_doc_add_heading.argtypes = [u64, u8, cs]; lib.vrelonoffice_doc_add_heading.restype = i32
+    lib.vrelonoffice_doc_add_paragraph.argtypes = [u64, cs]; lib.vrelonoffice_doc_add_paragraph.restype = i32
+    lib.vrelonoffice_doc_mail_merge.argtypes = [u64, cs]; lib.vrelonoffice_doc_mail_merge.restype = i32
+    lib.vrelonoffice_doc_plain_text.argtypes = [u64]; lib.vrelonoffice_doc_plain_text.restype = vp
+    lib.vrelonoffice_doc_save.argtypes = [u64, cs]; lib.vrelonoffice_doc_save.restype = CoBytes
+    lib.vrelonoffice_doc_render_pdf.argtypes = [u64, i32]; lib.vrelonoffice_doc_render_pdf.restype = CoBytes
     return lib
 
 
 def _take_str(lib, ptr: int) -> str:
     if not ptr: return ""
     try: return ctypes.cast(ptr, ctypes.c_char_p).value.decode("utf-8")
-    finally: lib.cleanoffice_free_string(ptr)
+    finally: lib.vrelonoffice_free_string(ptr)
 
 
 def _take_bytes(lib, buf: CoBytes) -> bytes:
     if not buf.ptr or buf.len == 0: return b""
     try: return bytes(ctypes.cast(buf.ptr, ctypes.POINTER(ctypes.c_ubyte * buf.len)).contents)
-    finally: lib.cleanoffice_free_bytes(buf)
+    finally: lib.vrelonoffice_free_bytes(buf)
 
 
 class Document:
     def __init__(self, lib_path: str | None = None):
         self._lib = load_lib(lib_path)
-        self._h = self._lib.cleanoffice_doc_new()
+        self._h = self._lib.vrelonoffice_doc_new()
         self._handlers: dict[str, list[Callable[[dict[str, Any]], Any]]] = {}
         self._cb = CO_EVENT_CALLBACK(self._dispatch)
-        self._lib.cleanoffice_doc_set_event_callback(self._h, self._cb, None)
+        self._lib.vrelonoffice_doc_set_event_callback(self._h, self._cb, None)
 
     def _dispatch(self, _h: int, ev: int, ptr: bytes, _u: Any) -> int:
         name = _EVENTS.get(ev, "")
@@ -88,30 +88,30 @@ class Document:
         self._handlers.setdefault(event_name, []).append(cb)
 
     @property
-    def version(self) -> str: return _take_str(self._lib, self._lib.cleanoffice_version())
+    def version(self) -> str: return _take_str(self._lib, self._lib.vrelonoffice_version())
     @property
-    def title(self) -> str: return _take_str(self._lib, self._lib.cleanoffice_doc_get_property(self._h, b"title"))
+    def title(self) -> str: return _take_str(self._lib, self._lib.vrelonoffice_doc_get_property(self._h, b"title"))
     @title.setter
-    def title(self, v: str) -> None: self._lib.cleanoffice_doc_set_property(self._h, b"title", v.encode())
+    def title(self, v: str) -> None: self._lib.vrelonoffice_doc_set_property(self._h, b"title", v.encode())
     @property
-    def author(self) -> str: return _take_str(self._lib, self._lib.cleanoffice_doc_get_property(self._h, b"author"))
+    def author(self) -> str: return _take_str(self._lib, self._lib.vrelonoffice_doc_get_property(self._h, b"author"))
     @author.setter
-    def author(self, v: str) -> None: self._lib.cleanoffice_doc_set_property(self._h, b"author", v.encode())
+    def author(self, v: str) -> None: self._lib.vrelonoffice_doc_set_property(self._h, b"author", v.encode())
     @property
-    def block_count(self) -> int: return self._lib.cleanoffice_doc_block_count(self._h)
+    def block_count(self) -> int: return self._lib.vrelonoffice_doc_block_count(self._h)
     @property
-    def plain_text(self) -> str: return _take_str(self._lib, self._lib.cleanoffice_doc_plain_text(self._h))
+    def plain_text(self) -> str: return _take_str(self._lib, self._lib.vrelonoffice_doc_plain_text(self._h))
 
-    def add_heading(self, level: int, text: str) -> int: return self._lib.cleanoffice_doc_add_heading(self._h, level, text.encode())
-    def add_paragraph(self, text: str) -> int: return self._lib.cleanoffice_doc_add_paragraph(self._h, text.encode())
-    def mail_merge(self, values: dict[str, str]) -> int: return self._lib.cleanoffice_doc_mail_merge(self._h, json.dumps(values).encode())
-    def save(self, fmt: str = "docx") -> bytes: return _take_bytes(self._lib, self._lib.cleanoffice_doc_save(self._h, fmt.encode()))
-    def to_pdf(self, profile: int = 2) -> bytes: return _take_bytes(self._lib, self._lib.cleanoffice_doc_render_pdf(self._h, profile))
+    def add_heading(self, level: int, text: str) -> int: return self._lib.vrelonoffice_doc_add_heading(self._h, level, text.encode())
+    def add_paragraph(self, text: str) -> int: return self._lib.vrelonoffice_doc_add_paragraph(self._h, text.encode())
+    def mail_merge(self, values: dict[str, str]) -> int: return self._lib.vrelonoffice_doc_mail_merge(self._h, json.dumps(values).encode())
+    def save(self, fmt: str = "docx") -> bytes: return _take_bytes(self._lib, self._lib.vrelonoffice_doc_save(self._h, fmt.encode()))
+    def to_pdf(self, profile: int = 2) -> bytes: return _take_bytes(self._lib, self._lib.vrelonoffice_doc_render_pdf(self._h, profile))
 
     def close(self) -> None:
         if self._h:
-            self._lib.cleanoffice_doc_clear_event_callback(self._h)
-            self._lib.cleanoffice_doc_close(self._h)
+            self._lib.vrelonoffice_doc_clear_event_callback(self._h)
+            self._lib.vrelonoffice_doc_close(self._h)
             self._h = 0
 
     def __enter__(self) -> "Document": return self
@@ -125,7 +125,7 @@ def main():
         doc.on("block_adding", lambda e: False if e.get("text") == "VETO" else True)
         doc.on("block_added", lambda e: seen.append(e["kind"]))
         doc.on("after_save", lambda e: seen.append(f"save:{e['format']}"))
-        doc.title = "Python CleanOffice Report"
+        doc.title = "Python VrelonOffice Report"
         doc.author = "RenderLabels"
         doc.add_heading(1, "Offer for {{Client}}")
         doc.add_paragraph("VETO")
@@ -135,7 +135,7 @@ def main():
         docx = doc.save("docx")
         pdf = doc.to_pdf(2)
         assert docx.startswith(b"PK") and pdf.startswith(b"%PDF-")
-        print(f"Python CleanOffice OO SDK PASS (version={doc.version}, events={len(seen)}, docx={len(docx)}B, pdf={len(pdf)}B)")
+        print(f"Python VrelonOffice OO SDK PASS (version={doc.version}, events={len(seen)}, docx={len(docx)}B, pdf={len(pdf)}B)")
 
 
 if __name__ == "__main__":

@@ -1,20 +1,20 @@
 using System;
 using System.Collections.Generic;
-using CleanOffice;
+using VrelonOffice;
 
 class Program
 {
     static int Main()
     {
-        string ver = CleanOfficeDocument.EngineVersion;
+        string ver = VrelonOfficeDocument.EngineVersion;
         if (ver != "1.0.0") return 1;
 
         var events = new List<string>();
-        using var doc = new CleanOfficeDocument();
+        using var doc = new VrelonOfficeDocument();
 
         doc.DocumentPropertyChanged += (_, e) => events.Add($"prop:{e.Key}={e.NewValue}");
         doc.BlockAdding += (_, e) => { if (e.Text == "FORBIDDEN") { events.Add("veto:block"); e.Cancel = true; } };
-        doc.BlockAdded += (s, e) => events.Add($"added:{e.Kind}@{((CleanOfficeDocument)s!).Title}");
+        doc.BlockAdded += (s, e) => events.Add($"added:{e.Kind}@{((VrelonOfficeDocument)s!).Title}");
         doc.ParagraphChanging += (_, e) => { if (e.NewText == "VETO") { events.Add("veto:para"); e.Cancel = true; } };
         doc.ParagraphChanged += (_, e) => events.Add($"para_changed:{e.Index}");
         doc.MergeFieldResolving += (_, e) => events.Add($"merge:{e.FieldName}");
@@ -36,7 +36,7 @@ class Program
         if (doc.BlockCount != 2) return 3;
 
         if (doc.SetParagraphText(pIdx, "VETO")) return 4; // vetoed!
-        doc.AddTable(new[] { new[] { "Item", "Price" }, new[] { "CleanOffice SDK", "1990 EUR" } }, hasHeader: true);
+        doc.AddTable(new[] { new[] { "Item", "Price" }, new[] { "VrelonOffice SDK", "1990 EUR" } }, hasHeader: true);
 
         int merged = doc.MailMerge(new Dictionary<string, string> { ["Customer"] = "Acme GmbH", ["Amount"] = "1990" });
         if (merged < 2) return 5;
@@ -46,11 +46,11 @@ class Program
         byte[] pdf = doc.ToPdf(PdfExportProfile.PdfUa1Tagged);
         if (docx.Length < 500 || pdf.Length < 500) return 7;
 
-        using var reopened = CleanOfficeDocument.Open(docx);
+        using var reopened = VrelonOfficeDocument.Open(docx);
         if (reopened.Title != "Enterprise Contract 2026") return 8;
         if (!events.Contains("veto:block") || !events.Contains("veto:para")) return 9;
 
-        Console.WriteLine($"C# CleanOffice OO SDK PASS (version={ver}, blocks={doc.BlockCount}, events={events.Count}, docx={docx.Length}B, pdf_ua={pdf.Length}B)");
+        Console.WriteLine($"C# VrelonOffice OO SDK PASS (version={ver}, blocks={doc.BlockCount}, events={events.Count}, docx={docx.Length}B, pdf_ua={pdf.Length}B)");
         return 0;
     }
 }

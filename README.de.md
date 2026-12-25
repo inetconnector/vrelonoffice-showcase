@@ -2,19 +2,19 @@
   <a href="./README.md">🇺🇸 English</a> · <strong>🇩🇪 Deutsch</strong>
 </p>
 
-# CleanOffice (`v1.0.0`) — Offizielles Public Showcase
+# VrelonOffice (`v1.0.0`) — Offizielles Public Showcase
 
 [![RenderLabels Suite](https://img.shields.io/badge/RenderLabels-SDK%20Suite-0f766e)](https://renderlabels.com/products/)
-[![Version](https://img.shields.io/badge/Version-v1.0.0-0f4c81)](https://renderlabels.com/de/cleanoffice/)
-[![Rust](https://img.shields.io/badge/Core-Pure%20Rust-ea580c)](https://renderlabels.com/de/cleanoffice/)
-[![SBOM](https://img.shields.io/badge/BSI%20TR--03183--2-CycloneDX%201.6-047857)](https://renderlabels.com/sbom/cleanoffice-1.0.0.cdx.json)
+[![Version](https://img.shields.io/badge/Version-v1.0.0-0f4c81)](https://renderlabels.com/de/vrelonoffice/)
+[![Rust](https://img.shields.io/badge/Core-Pure%20Rust-ea580c)](https://renderlabels.com/de/vrelonoffice/)
+[![SBOM](https://img.shields.io/badge/BSI%20TR--03183--2-CycloneDX%201.6-047857)](https://renderlabels.com/sbom/vrelonoffice-1.0.0.cdx.json)
 [![License](https://img.shields.io/badge/Demo%20Code-MIT-64748b)](./LICENSE)
 
 > **Zero-Dependency Rust Textverarbeitung, Serienbrief & barrierefreies PDF/UA-1 SDK (DOCX/ODT/RTF/MD)**
 >
-> 🌐 **Produktseite (DE):** https://renderlabels.com/de/cleanoffice/ · 📖 **Handbuch:** https://renderlabels.com/cleanoffice/manual.html · 🧪 **Live WASM Playground:** https://renderlabels.com/cleanoffice/#playground
+> 🌐 **Produktseite (DE):** https://renderlabels.com/de/vrelonoffice/ · 📖 **Handbuch:** https://renderlabels.com/vrelonoffice/manual.html · 🧪 **Live WASM Playground:** https://renderlabels.com/vrelonoffice/#playground
 
-![CleanOffice Preview](./samples/previews/preview.svg)
+![VrelonOffice Preview](./samples/previews/preview.svg)
 
 ## Überblick & Kernfunktionen
 
@@ -25,7 +25,7 @@
 
 - **Unterstützte Plattformen:** `win-x64, linux-x64, linux-x86, linux-arm64, linux-armhf, wasm32`
 - **Sprach-Bindings:** `C, C++, C#/.NET, Go, Python, Node.js/WASM, PHP, Java, Rust`
-- **Offline-Lizenzierung:** RFC 8032 Ed25519 (`CLEANOFFICE1.0-1....`) — kein Phone-Home, keine Telemetrie, 100 % Air-Gap-fähig.
+- **Offline-Lizenzierung:** RFC 8032 Ed25519 (`VRELONOFFICE1.0-1....`) — kein Phone-Home, keine Telemetrie, 100 % Air-Gap-fähig.
 
 ## Branchen- & Einsatzszenarien
 
@@ -40,11 +40,11 @@
 
 ```bash
 # 1. Showcase-Repository klonen
-git clone https://github.com/renderlabels/cleanoffice-showcase.git
-cd cleanoffice-showcase
+git clone https://github.com/renderlabels/vrelonoffice-showcase.git
+cd vrelonoffice-showcase
 
 # 2. Offizielles Multi-Architektur-SDK von renderlabels.com laden
-#    https://renderlabels.com/cleanoffice/cleanoffice-sdk-1.0.0.zip
+#    https://renderlabels.com/vrelonoffice/vrelonoffice-sdk-1.0.0.zip
 
 # 3. Python-Schnellstart ausführen
 python examples/python/quickstart.py
@@ -58,7 +58,7 @@ python examples/scenarios/enterprise_scenario.py
 ```mermaid
 flowchart LR
   In["Synthetischer Input<br/>samples/inputs/contract_template.json"] --> App["Host-App<br/>Python / C# / Go / Rust / WASM"]
-  App --> ABI["Stabile C-ABI / WASM-ABI<br/>CleanOffice v1.0.0"]
+  App --> ABI["Stabile C-ABI / WASM-ABI<br/>VrelonOffice v1.0.0"]
   ABI --> Out["Deterministischer Output<br/>SVG / PDF / JSON / Validierung"]
 ```
 
@@ -68,7 +68,7 @@ Siehe [docs/ARCHITECTURE.de.md](./docs/ARCHITECTURE.de.md) für Details.
 
 | Workload | Schnittstelle | p50 | p95 | Durchsatz |
 |---|---|---:|---:|---:|
-| 16 pure-Rust crates, 10 document formats, 2-pass layout & mail-merge | `cleanoffice_ffi / WASM` | — | — | **verified** |
+| 16 pure-Rust crates, 10 document formats, 2-pass layout & mail-merge | `vrelonoffice_ffi / WASM` | — | — | **verified** |
 
 ## Standards, Konformität & Transparente Grenzen
 
@@ -90,5 +90,5 @@ Siehe [docs/ARCHITECTURE.de.md](./docs/ARCHITECTURE.de.md) für Details.
 
 - **Showcase-Code in diesem Repo:** MIT-Lizenz ([LICENSE](./LICENSE))
 - **Kommerzielle SDK-Binärdateien & 14-Tage-Testkey:** https://renderlabels.com/pricing.html
-- **CycloneDX 1.6 SBOM:** https://renderlabels.com/sbom/cleanoffice-1.0.0.cdx.json
+- **CycloneDX 1.6 SBOM:** https://renderlabels.com/sbom/vrelonoffice-1.0.0.cdx.json
 - **Umbrella Suite Hub (alle 12 SDKs):** https://github.com/renderlabels/renderlabels-suite-showcase

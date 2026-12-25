@@ -6,7 +6,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 
-namespace CleanOffice;
+namespace VrelonOffice;
 
 [StructLayout(LayoutKind.Sequential)]
 internal struct CoBytes
@@ -22,7 +22,7 @@ internal delegate int CoNativeEventCallback(ulong handle, uint eventType, IntPtr
 
 internal static class NativeMethods
 {
-    private const string Lib = "cleanoffice_ffi";
+    private const string Lib = "vrelonoffice_ffi";
 
     public const int CO_OK = 0;
     public const int CO_ERR_CANCELLED = -5;
@@ -40,48 +40,48 @@ internal static class NativeMethods
     public const uint CO_EVT_AFTER_RENDER = 11;
     public const uint CO_EVT_REVISIONS_PROCESSED = 12;
 
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr cleanoffice_version();
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern void cleanoffice_free_string(IntPtr ptr);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern void cleanoffice_free_bytes(CoBytes buf);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr cleanoffice_validate(byte[] data, UIntPtr len);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr cleanoffice_inspect(byte[] data, UIntPtr len);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr vrelonoffice_version();
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern void vrelonoffice_free_string(IntPtr ptr);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern void vrelonoffice_free_bytes(CoBytes buf);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr vrelonoffice_validate(byte[] data, UIntPtr len);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr vrelonoffice_inspect(byte[] data, UIntPtr len);
 
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern ulong cleanoffice_doc_new();
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern ulong cleanoffice_doc_open(byte[] data, UIntPtr len);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_close(ulong handle);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_set_event_callback(ulong handle, CoNativeEventCallback? cb, IntPtr userData);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_clear_event_callback(ulong handle);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern ulong vrelonoffice_doc_new();
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern ulong vrelonoffice_doc_open(byte[] data, UIntPtr len);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_close(ulong handle);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_set_event_callback(ulong handle, CoNativeEventCallback? cb, IntPtr userData);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_clear_event_callback(ulong handle);
 
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr cleanoffice_doc_get_property(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string key);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_set_property(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string key, [MarshalAs(UnmanagedType.LPUTF8Str)] string value);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_block_count(ulong handle);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_add_heading(ulong handle, byte level, [MarshalAs(UnmanagedType.LPUTF8Str)] string text);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_add_paragraph(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string text);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_add_styled_paragraph(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string text, [MarshalAs(UnmanagedType.LPUTF8Str)] string styleJson);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr cleanoffice_doc_get_paragraph_text(ulong handle, uint blockIdx);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_set_paragraph_text(ulong handle, uint blockIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string newText);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_add_table_tsv(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string tsvRows, int hasHeader);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_add_page_break(ulong handle);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_add_horizontal_rule(ulong handle);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_add_toc(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string title, byte maxLevel);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_add_comment(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string author, [MarshalAs(UnmanagedType.LPUTF8Str)] string text, uint paraIdx);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_add_footnote(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string text);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_delete_block(ulong handle, uint blockIdx);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_replace_text(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string find, [MarshalAs(UnmanagedType.LPUTF8Str)] string replace);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_mail_merge(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string valuesJson);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_accept_all_revisions(ulong handle);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int cleanoffice_doc_reject_all_revisions(ulong handle);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr cleanoffice_doc_plain_text(ulong handle);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern CoBytes cleanoffice_doc_save(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string formatName);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern CoBytes cleanoffice_doc_render_pdf(ulong handle, int profileCode);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr cleanoffice_doc_render_svg(ulong handle, UIntPtr pageIndex);
-    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern CoBytes cleanoffice_doc_render_png(ulong handle, UIntPtr pageIndex, uint dpi);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr vrelonoffice_doc_get_property(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string key);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_set_property(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string key, [MarshalAs(UnmanagedType.LPUTF8Str)] string value);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_block_count(ulong handle);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_add_heading(ulong handle, byte level, [MarshalAs(UnmanagedType.LPUTF8Str)] string text);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_add_paragraph(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string text);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_add_styled_paragraph(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string text, [MarshalAs(UnmanagedType.LPUTF8Str)] string styleJson);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr vrelonoffice_doc_get_paragraph_text(ulong handle, uint blockIdx);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_set_paragraph_text(ulong handle, uint blockIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string newText);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_add_table_tsv(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string tsvRows, int hasHeader);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_add_page_break(ulong handle);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_add_horizontal_rule(ulong handle);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_add_toc(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string title, byte maxLevel);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_add_comment(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string author, [MarshalAs(UnmanagedType.LPUTF8Str)] string text, uint paraIdx);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_add_footnote(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string text);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_delete_block(ulong handle, uint blockIdx);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_replace_text(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string find, [MarshalAs(UnmanagedType.LPUTF8Str)] string replace);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_mail_merge(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string valuesJson);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_accept_all_revisions(ulong handle);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern int vrelonoffice_doc_reject_all_revisions(ulong handle);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr vrelonoffice_doc_plain_text(ulong handle);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern CoBytes vrelonoffice_doc_save(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string formatName);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern CoBytes vrelonoffice_doc_render_pdf(ulong handle, int profileCode);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr vrelonoffice_doc_render_svg(ulong handle, UIntPtr pageIndex);
+    [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)] public static extern CoBytes vrelonoffice_doc_render_png(ulong handle, UIntPtr pageIndex, uint dpi);
 
     public static string TakeStr(IntPtr ptr)
     {
         if (ptr == IntPtr.Zero) return "";
         try { return Marshal.PtrToStringUTF8(ptr) ?? ""; }
-        finally { cleanoffice_free_string(ptr); }
+        finally { vrelonoffice_free_string(ptr); }
     }
 
     public static byte[] TakeBytes(CoBytes buf)
@@ -94,7 +94,7 @@ internal static class NativeMethods
             Marshal.Copy(buf.Ptr, arr, 0, len);
             return arr;
         }
-        finally { cleanoffice_free_bytes(buf); }
+        finally { vrelonoffice_free_bytes(buf); }
     }
 }
 
@@ -180,8 +180,8 @@ public sealed class ParagraphStyleOptions
 
 public sealed class DocumentSection
 {
-    private readonly CleanOfficeDocument _doc;
-    internal DocumentSection(CleanOfficeDocument doc) => _doc = doc;
+    private readonly VrelonOfficeDocument _doc;
+    internal DocumentSection(VrelonOfficeDocument doc) => _doc = doc;
 
     public double PageWidthPt { get => double.TryParse(_doc.GetProp("page_width"), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : 595.28; set => _doc.SetProp("page_width", value.ToString(CultureInfo.InvariantCulture)); }
     public double PageHeightPt { get => double.TryParse(_doc.GetProp("page_height"), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : 841.89; set => _doc.SetProp("page_height", value.ToString(CultureInfo.InvariantCulture)); }
@@ -198,18 +198,18 @@ public sealed class DocumentSection
 
 public sealed class CustomPropertyCollection
 {
-    private readonly CleanOfficeDocument _doc;
-    internal CustomPropertyCollection(CleanOfficeDocument doc) => _doc = doc;
+    private readonly VrelonOfficeDocument _doc;
+    internal CustomPropertyCollection(VrelonOfficeDocument doc) => _doc = doc;
     public string this[string key] { get => _doc.GetProp($"custom:{key}"); set => _doc.SetProp($"custom:{key}", value); }
 }
 
-public sealed class CleanOfficeDocument : IDisposable, INotifyPropertyChanged
+public sealed class VrelonOfficeDocument : IDisposable, INotifyPropertyChanged
 {
     private ulong _handle;
     private readonly CoNativeEventCallback _nativeCb;
     private bool _disposed;
 
-    public static string EngineVersion => NativeMethods.TakeStr(NativeMethods.cleanoffice_version());
+    public static string EngineVersion => NativeMethods.TakeStr(NativeMethods.vrelonoffice_version());
 
     public event PropertyChangedEventHandler? PropertyChanged;
     public event EventHandler<BlockAddingEventArgs>? BlockAdding;
@@ -227,40 +227,40 @@ public sealed class CleanOfficeDocument : IDisposable, INotifyPropertyChanged
     public DocumentSection Section { get; }
     public CustomPropertyCollection CustomProperties { get; }
 
-    public CleanOfficeDocument()
+    public VrelonOfficeDocument()
     {
-        _handle = NativeMethods.cleanoffice_doc_new();
-        if (_handle == 0) throw new InvalidOperationException("Failed to create CleanOffice document.");
+        _handle = NativeMethods.vrelonoffice_doc_new();
+        if (_handle == 0) throw new InvalidOperationException("Failed to create VrelonOffice document.");
         _nativeCb = OnNativeEvent;
-        NativeMethods.cleanoffice_doc_set_event_callback(_handle, _nativeCb, IntPtr.Zero);
+        NativeMethods.vrelonoffice_doc_set_event_callback(_handle, _nativeCb, IntPtr.Zero);
         Section = new DocumentSection(this);
         CustomProperties = new CustomPropertyCollection(this);
     }
 
-    private CleanOfficeDocument(ulong handle)
+    private VrelonOfficeDocument(ulong handle)
     {
         _handle = handle;
         _nativeCb = OnNativeEvent;
-        NativeMethods.cleanoffice_doc_set_event_callback(_handle, _nativeCb, IntPtr.Zero);
+        NativeMethods.vrelonoffice_doc_set_event_callback(_handle, _nativeCb, IntPtr.Zero);
         Section = new DocumentSection(this);
         CustomProperties = new CustomPropertyCollection(this);
     }
 
-    public static CleanOfficeDocument Open(byte[] data)
+    public static VrelonOfficeDocument Open(byte[] data)
     {
-        ulong h = NativeMethods.cleanoffice_doc_open(data, (UIntPtr)data.Length);
-        if (h == 0) throw new InvalidDataException("Failed to open CleanOffice document bytes.");
-        return new CleanOfficeDocument(h);
+        ulong h = NativeMethods.vrelonoffice_doc_open(data, (UIntPtr)data.Length);
+        if (h == 0) throw new InvalidDataException("Failed to open VrelonOffice document bytes.");
+        return new VrelonOfficeDocument(h);
     }
 
-    public static CleanOfficeDocument OpenFile(string path) => Open(File.ReadAllBytes(path));
-    public static string ValidateBytes(byte[] data) => NativeMethods.TakeStr(NativeMethods.cleanoffice_validate(data, (UIntPtr)data.Length));
+    public static VrelonOfficeDocument OpenFile(string path) => Open(File.ReadAllBytes(path));
+    public static string ValidateBytes(byte[] data) => NativeMethods.TakeStr(NativeMethods.vrelonoffice_validate(data, (UIntPtr)data.Length));
 
-    internal ulong Handle => _disposed ? throw new ObjectDisposedException(nameof(CleanOfficeDocument)) : _handle;
-    internal string GetProp(string k) => NativeMethods.TakeStr(NativeMethods.cleanoffice_doc_get_property(Handle, k));
+    internal ulong Handle => _disposed ? throw new ObjectDisposedException(nameof(VrelonOfficeDocument)) : _handle;
+    internal string GetProp(string k) => NativeMethods.TakeStr(NativeMethods.vrelonoffice_doc_get_property(Handle, k));
     internal void SetProp(string k, string v, string? clrProp = null)
     {
-        int rc = NativeMethods.cleanoffice_doc_set_property(Handle, k, v);
+        int rc = NativeMethods.vrelonoffice_doc_set_property(Handle, k, v);
         if (rc != NativeMethods.CO_OK) throw new ArgumentException($"Failed to set property '{k}'.");
         if (clrProp is not null) PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(clrProp));
     }
@@ -272,34 +272,34 @@ public sealed class CleanOfficeDocument : IDisposable, INotifyPropertyChanged
     public string Language { get => GetProp("language"); set => SetProp("language", value, nameof(Language)); }
     public string Keywords { get => GetProp("keywords"); set => SetProp("keywords", value, nameof(Keywords)); }
     public bool Protected { get => GetProp("protected") == "true"; set => SetProp("protected", value ? "true" : "false", nameof(Protected)); }
-    public int BlockCount => NativeMethods.cleanoffice_doc_block_count(Handle);
-    public string PlainText => NativeMethods.TakeStr(NativeMethods.cleanoffice_doc_plain_text(Handle));
+    public int BlockCount => NativeMethods.vrelonoffice_doc_block_count(Handle);
+    public string PlainText => NativeMethods.TakeStr(NativeMethods.vrelonoffice_doc_plain_text(Handle));
 
-    public int AddHeading(byte level, string text) => NativeMethods.cleanoffice_doc_add_heading(Handle, level, text);
-    public int AddParagraph(string text) => NativeMethods.cleanoffice_doc_add_paragraph(Handle, text);
-    public int AddParagraph(string text, ParagraphStyleOptions style) => NativeMethods.cleanoffice_doc_add_styled_paragraph(Handle, text, style.ToJson());
-    public string GetParagraphText(int index) => NativeMethods.TakeStr(NativeMethods.cleanoffice_doc_get_paragraph_text(Handle, (uint)index));
-    public bool SetParagraphText(int index, string newText) => NativeMethods.cleanoffice_doc_set_paragraph_text(Handle, (uint)index, newText) == NativeMethods.CO_OK;
+    public int AddHeading(byte level, string text) => NativeMethods.vrelonoffice_doc_add_heading(Handle, level, text);
+    public int AddParagraph(string text) => NativeMethods.vrelonoffice_doc_add_paragraph(Handle, text);
+    public int AddParagraph(string text, ParagraphStyleOptions style) => NativeMethods.vrelonoffice_doc_add_styled_paragraph(Handle, text, style.ToJson());
+    public string GetParagraphText(int index) => NativeMethods.TakeStr(NativeMethods.vrelonoffice_doc_get_paragraph_text(Handle, (uint)index));
+    public bool SetParagraphText(int index, string newText) => NativeMethods.vrelonoffice_doc_set_paragraph_text(Handle, (uint)index, newText) == NativeMethods.CO_OK;
     public int AddTable(string[][] rows, bool hasHeader = true)
     {
         var lines = new string[rows.Length];
         for (int i = 0; i < rows.Length; i++) lines[i] = string.Join("\t", rows[i]);
-        return NativeMethods.cleanoffice_doc_add_table_tsv(Handle, string.Join("\n", lines), hasHeader ? 1 : 0);
+        return NativeMethods.vrelonoffice_doc_add_table_tsv(Handle, string.Join("\n", lines), hasHeader ? 1 : 0);
     }
-    public int AddPageBreak() => NativeMethods.cleanoffice_doc_add_page_break(Handle);
-    public int AddHorizontalRule() => NativeMethods.cleanoffice_doc_add_horizontal_rule(Handle);
-    public int AddTableOfContents(string title = "Table of Contents", byte maxLevel = 3) => NativeMethods.cleanoffice_doc_add_toc(Handle, title, maxLevel);
-    public int AddComment(string author, string text, int paragraphIndex) => NativeMethods.cleanoffice_doc_add_comment(Handle, author, text, (uint)paragraphIndex);
-    public int AddFootnote(string text) => NativeMethods.cleanoffice_doc_add_footnote(Handle, text);
-    public void DeleteBlock(int index) => NativeMethods.cleanoffice_doc_delete_block(Handle, (uint)index);
-    public int ReplaceText(string find, string replace) => NativeMethods.cleanoffice_doc_replace_text(Handle, find, replace);
-    public int MailMerge(IDictionary<string, string> values) => NativeMethods.cleanoffice_doc_mail_merge(Handle, JsonSerializer.Serialize(values));
-    public int AcceptAllRevisions() => NativeMethods.cleanoffice_doc_accept_all_revisions(Handle);
-    public int RejectAllRevisions() => NativeMethods.cleanoffice_doc_reject_all_revisions(Handle);
+    public int AddPageBreak() => NativeMethods.vrelonoffice_doc_add_page_break(Handle);
+    public int AddHorizontalRule() => NativeMethods.vrelonoffice_doc_add_horizontal_rule(Handle);
+    public int AddTableOfContents(string title = "Table of Contents", byte maxLevel = 3) => NativeMethods.vrelonoffice_doc_add_toc(Handle, title, maxLevel);
+    public int AddComment(string author, string text, int paragraphIndex) => NativeMethods.vrelonoffice_doc_add_comment(Handle, author, text, (uint)paragraphIndex);
+    public int AddFootnote(string text) => NativeMethods.vrelonoffice_doc_add_footnote(Handle, text);
+    public void DeleteBlock(int index) => NativeMethods.vrelonoffice_doc_delete_block(Handle, (uint)index);
+    public int ReplaceText(string find, string replace) => NativeMethods.vrelonoffice_doc_replace_text(Handle, find, replace);
+    public int MailMerge(IDictionary<string, string> values) => NativeMethods.vrelonoffice_doc_mail_merge(Handle, JsonSerializer.Serialize(values));
+    public int AcceptAllRevisions() => NativeMethods.vrelonoffice_doc_accept_all_revisions(Handle);
+    public int RejectAllRevisions() => NativeMethods.vrelonoffice_doc_reject_all_revisions(Handle);
 
     public byte[] Save(string format = "docx")
     {
-        var buf = NativeMethods.cleanoffice_doc_save(Handle, format);
+        var buf = NativeMethods.vrelonoffice_doc_save(Handle, format);
         if (buf.Status == NativeMethods.CO_ERR_CANCELLED) return Array.Empty<byte>();
         if (buf.Status != 0) throw new InvalidOperationException($"Save failed (status={buf.Status}).");
         return NativeMethods.TakeBytes(buf);
@@ -307,17 +307,17 @@ public sealed class CleanOfficeDocument : IDisposable, INotifyPropertyChanged
 
     public byte[] ToPdf(PdfExportProfile profile = PdfExportProfile.PdfUa1Tagged)
     {
-        var buf = NativeMethods.cleanoffice_doc_render_pdf(Handle, (int)profile);
+        var buf = NativeMethods.vrelonoffice_doc_render_pdf(Handle, (int)profile);
         if (buf.Status == NativeMethods.CO_ERR_CANCELLED) return Array.Empty<byte>();
         if (buf.Status != 0) throw new InvalidOperationException($"PDF render failed (status={buf.Status}).");
         return NativeMethods.TakeBytes(buf);
     }
 
-    public string RenderSvg(int pageIndex = 0) => NativeMethods.TakeStr(NativeMethods.cleanoffice_doc_render_svg(Handle, (UIntPtr)pageIndex));
+    public string RenderSvg(int pageIndex = 0) => NativeMethods.TakeStr(NativeMethods.vrelonoffice_doc_render_svg(Handle, (UIntPtr)pageIndex));
 
     public byte[] RenderPng(int pageIndex = 0, uint dpi = 150)
     {
-        var buf = NativeMethods.cleanoffice_doc_render_png(Handle, (UIntPtr)pageIndex, dpi);
+        var buf = NativeMethods.vrelonoffice_doc_render_png(Handle, (UIntPtr)pageIndex, dpi);
         if (buf.Status != 0) throw new InvalidOperationException($"PNG render failed (status={buf.Status}).");
         return NativeMethods.TakeBytes(buf);
     }
@@ -394,12 +394,12 @@ public sealed class CleanOfficeDocument : IDisposable, INotifyPropertyChanged
         _disposed = true;
         if (_handle != 0)
         {
-            NativeMethods.cleanoffice_doc_clear_event_callback(_handle);
-            NativeMethods.cleanoffice_doc_close(_handle);
+            NativeMethods.vrelonoffice_doc_clear_event_callback(_handle);
+            NativeMethods.vrelonoffice_doc_close(_handle);
             _handle = 0;
         }
         GC.SuppressFinalize(this);
     }
 
-    ~CleanOfficeDocument() => Dispose();
+    ~VrelonOfficeDocument() => Dispose();
 }

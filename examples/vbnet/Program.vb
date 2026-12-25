@@ -1,14 +1,14 @@
 Imports System
 Imports System.Collections.Generic
-Imports CleanOffice
+Imports VrelonOffice
 
 Module Program
     Function Main() As Integer
-        Dim ver As String = CleanOfficeDocument.EngineVersion
+        Dim ver As String = VrelonOfficeDocument.EngineVersion
         If ver <> "1.0.0" Then Return 1
 
         Dim eventCount As Integer = 0
-        Using doc As New CleanOfficeDocument()
+        Using doc As New VrelonOfficeDocument()
             AddHandler doc.BlockAdding, Sub(s, e)
                                             eventCount += 1
                                             If e.Text = "BLOCKED" Then e.Cancel = True
@@ -27,7 +27,7 @@ Module Program
 
             Dim docx = doc.Save("docx")
             If docx.Length < 400 Then Return 4
-            Console.WriteLine($"VB.NET CleanOffice OO SDK PASS (version={ver}, events={eventCount}, docx={docx.Length}B)")
+            Console.WriteLine($"VB.NET VrelonOffice OO SDK PASS (version={ver}, events={eventCount}, docx={docx.Length}B)")
         End Using
         Return 0
     End Function
